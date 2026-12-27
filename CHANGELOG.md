@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-27
+
+### Fixed
+
+- 适配 X 新版 Web 界面 (x-web)：2026 年 11 月起 X 逐步推送无 `data-testid` 的新版前端，旧选择器全部失效导致无法提取推文
+- 新增界面自动检测：通过 `<html data-app-version>` 属性区分新旧版，两版同时支持，无需用户手动切换
+
+### Added
+
+- x-web 推文解析：从 `div[role=link][data-href]` 包裹层提取推文 URL 和 ID，从 `[data-engagement-action]` 提取互动数
+- 雪花 ID 时间戳反推：新版无 `<time>` 元素，改从推文 ID 高 42 位计算创建时间（2010-11 之后的推文均支持）
+- x-web 用户信息提取：从 `h1` 和 `@handle` span 获取用户名
+- 媒体检测增强：支持 `data-press-control`、`/photo/` 链接、视频缩略图等新版媒体标记
+
 ## [1.1.1] - 2026-07-08
 
 ### Fixed
